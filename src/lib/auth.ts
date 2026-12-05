@@ -16,6 +16,11 @@ const pool = new Pool({
 export const auth = betterAuth({
     database: pool,
 
+    trustedOrigins: [
+    "http://localhost:3000",
+    "https://rpgworldsnavigator-h9nd1weg-spirit-arrow-games.vercel.app",
+    ],
+
     emailAndPassword: {
         enabled: true
     },
