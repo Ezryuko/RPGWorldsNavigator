@@ -1,22 +1,27 @@
 // use prisma-8
 
 model User {
-  id Int @id @default(autoincrement())
-  username String
-  password String
+  id Uuid @id @default(uuid())
+  name String
+  username String? @unique
+  displayUsername String?
   email String @unique
+  emailVerified Boolean @default(false)
+  image String?
   createdAt TimestamptzString @default(now())
   updatedAt temporal.updatedAtString()
 
   createdWorlds World[]
   worldCollabs WorldCollab[]
+  sessions Session[]
+  accounts Account[]
 }
 
 model World {
   id Int @id @default(autoincrement())
   name String
   image String?
-  creatorId Int
+  creatorId Uuid
   createdAt TimestamptzString @default(now())
   updatedAt temporal.updatedAtString()
 
@@ -25,12 +30,56 @@ model World {
   collaborators WorldCollab[]
 }
 
-model WorldCollab{
+model WorldCollab {
   worldId Int
-  userId Int
+  userId Uuid
 
   world World @relation(fields: [worldId], references: [id])
   user User @relation(fields: [userId], references: [id])
 
   @@id([worldId, userId]) // Unique key pair
+}
+
+model Session {
+  id Uuid @id @default(uuid())
+  userId Uuid
+  token String @unique
+  expiresAt TimestamptzString
+  ipAddress String?
+  userAgent String?
+  createdAt TimestamptzString @default(now())
+  updatedAt temporal.updatedAtString()
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id Uuid @id @default(uuid())
+  userId Uuid
+  accountId String
+  providerId String
+  accessToken String?
+  refreshToken String?
+  idToken String?
+  accessTokenExpiresAt TimestamptzString?
+  refreshTokenExpiresAt TimestamptzString?
+  scope String?
+  password String?
+  createdAt TimestamptzString @default(now())
+  updatedAt temporal.updatedAtString()
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Verification {
+  id Uuid @id @default(uuid())
+  identifier String
+  value String
+  expiresAt TimestamptzString
+  createdAt TimestamptzString @default(now())
+  updatedAt temporal.updatedAtString()
 }

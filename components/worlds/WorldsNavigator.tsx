@@ -1,9 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button"
 import { db } from "@/src/prisma/db";
-import WorldCard from "../ui/WorldCard";
+import WorldCard from "./WorldCard";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import LanguagePicker from "../ui/LanguagePicker";
+import { useState } from "react";
+import { AuthDialog } from "../ui/AuthDialog";
+import { authClient } from "@/src/lib/auth-client";
 
 type World = Awaited<ReturnType<typeof db.orm.public.World.all>>[number];
 
@@ -12,6 +17,9 @@ type WorldsNavigatorProps = {
 }
 
 export default function WorldsNavigator({worlds} : WorldsNavigatorProps){
+    const [authOpen, setAuthOpen] = useState(false);
+    const { data: session, isPending } = authClient.useSession();
+
     return (
         <div>
             <div className="flex justify-end items-center gap-3 px-6 py-4">
@@ -19,9 +27,33 @@ export default function WorldsNavigator({worlds} : WorldsNavigatorProps){
 
                 <LanguagePicker/>
 
-                <Button>
-                    Login
-                </Button>
+                {isPending ? (
+                        <Button disabled>
+                            Loading...
+                        </Button>
+                    ) : session ? (
+                        <div className="flex items-center gap-3">
+                            <span>
+                                Welcome, {session.user.name}
+                            </span>
+
+                            <Button
+                                variant="outline"
+                                onClick={() => authClient.signOut()}
+                            >
+                                Logout
+                            </Button>
+                        </div>
+                    ) : (
+                        <Button onClick={() => setAuthOpen(true)}>
+                            Login
+                        </Button>
+                    )}
+
+                <AuthDialog
+                    open={authOpen}
+                    onOpenChange={setAuthOpen}
+                />
             </div>
 
             <div className="flex flex-col items-center px-6 py-10">

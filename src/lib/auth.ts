@@ -1,0 +1,30 @@
+import { betterAuth } from "better-auth";
+import { username } from "better-auth/plugins";
+import { Pool } from "pg";
+import { randomUUID } from "node:crypto";
+
+const connectionString = process.env.DATABASE_URL;
+
+if(!connectionString){
+    throw new Error("DATABASE_URL environment variable is not defined");
+}
+
+const pool = new Pool({
+    connectionString
+});
+
+export const auth = betterAuth({
+    database: pool,
+
+    emailAndPassword: {
+        enabled: true
+    },
+
+    plugins: [username()],
+
+    advanced: {
+        database: {
+            generateId: () => randomUUID()
+        }
+    }
+});
