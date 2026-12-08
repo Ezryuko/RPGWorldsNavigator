@@ -1,7 +1,5 @@
-import { db } from "@/src/prisma/db";
+import { World } from "@/src/lib/dbtypes";
 import WorldCard from "./WorldCard";
-
-type World = Awaited<ReturnType<typeof db.orm.public.World.all>>[number];
 
 type WorldsNavigatorProps = {
     worlds: World[];

@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { db } from "@/src/prisma/db";
-
-type World = Awaited<ReturnType<typeof db.orm.public.World.all>>[number];
+import { World } from "@/src/lib/dbtypes";
 
 type WorldCardProps = {
     world: World;
