@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { World } from "@/src/lib/dbtypes";
+import type { World } from "@/src/lib/dbtypes";
 
 type WorldCardProps = {
     world: World;

@@ -1,4 +1,4 @@
-import { World } from "@/src/lib/dbtypes";
+import type { World } from "@/src/lib/dbtypes";
 import WorldCard from "./WorldCard";
 
 type WorldsNavigatorProps = {
