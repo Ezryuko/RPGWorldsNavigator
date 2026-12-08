@@ -10,7 +10,7 @@ export interface ThemeToggleProps{
     className?: string;
 }
 
-export function ThemeToggle({className}: ThemeToggleProps) {
+export default function ThemeToggle({className}: ThemeToggleProps) {
     const [mounted, setMounted] = useState(false);
     const { theme, resolvedTheme, setTheme } = useTheme();
 

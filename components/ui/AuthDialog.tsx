@@ -22,7 +22,7 @@ type AuthDialogProps = {
 
 type AuthMode = "login" | "register";
 
-export function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
+export default function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
   const [mode, setMode] = useState<AuthMode>("login");
   const [username, setUsername] = useState("");
   const [identifier, setIdentifier] = useState("");
