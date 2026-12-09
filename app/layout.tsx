@@ -34,8 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem={true}
         >
           <Header/>
-
-          {children}
+          
+          <main className="flex-1">
+            {children}
+          </main>
 
           <Footer/>
         </ThemeProvider>
