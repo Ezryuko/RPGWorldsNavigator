@@ -21,6 +21,13 @@ export const auth = betterAuth({
     "https://rpgworldsnavigator-h9nd1weg-spirit-arrow-games.vercel.app",
     ],
 
+    socialProviders: {
+        google: {
+            clientId: process.env.GOOGLE_CLIENT_ID!,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET!
+        }
+    },
+
     emailAndPassword: {
         enabled: true
     },
