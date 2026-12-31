@@ -37,6 +37,26 @@ export default function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
     setError("");
   }
 
+  async function handleGoogleSignIn() {
+    setError("");
+    setLoading(true);
+
+    try {
+        const { error } = await authClient.signIn.social({
+            provider: "google",
+            callbackURL: "/",
+        });
+
+        if (error) {
+            setError(error.message ?? "Google authentication failed.");
+        }
+    } catch {
+        setError("An unexpected error occurred.");
+    } finally {
+        setLoading(false);
+    }
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -188,6 +208,24 @@ export default function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
                 : "Create account"}
           </Button>
         </form>
+
+        <div className="relative flex items-center">
+          <div className="flex-1 border-t" />
+          <span className="px-3 text-xs text-muted-foreground">
+              OR
+          </span>
+          <div className="flex-1 border-t" />
+        </div>
+
+        <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={handleGoogleSignIn}
+            disabled={loading}
+        >
+            Continue with Google
+        </Button>
 
         <p className="text-center text-sm text-muted-foreground">
           {mode === "login"

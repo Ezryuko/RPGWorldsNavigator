@@ -17,14 +17,21 @@ export const auth = betterAuth({
     database: pool,
 
     trustedOrigins: [
-    "http://localhost:3000",
-    "https://rpgworldsnavigator-h9nd1weg-spirit-arrow-games.vercel.app",
+        process.env.BETTER_AUTH_TRUSTED_ORIGIN!,
+        "https://rpgworldsnavigator-h9nd1weg-spirit-arrow-games.vercel.app",
     ],
 
     socialProviders: {
         google: {
             clientId: process.env.GOOGLE_CLIENT_ID!,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET!
+        }
+    },
+
+    account: {
+        accountLinking: {
+            enabled: true,
+            trustedProviders: ["google"]
         }
     },
 
