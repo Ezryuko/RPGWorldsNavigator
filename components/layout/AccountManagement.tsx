@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import AuthDialog from "@/components/ui/AuthDialog";
+import AuthDialog from "@/components/ui/ezryuicomponents/AuthDialog";
 
 import { useState } from "react";
 import { authClient } from "@/src/lib/auth-client";

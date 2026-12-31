@@ -1,5 +1,5 @@
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import LanguagePicker from "@/components/ui/LanguagePicker";
+import ThemeToggle from "@/components/ui/ezryuicomponents/ThemeToggle";
+import LanguagePicker from "@/components/ui/ezryuicomponents/LanguagePicker";
 import AccountManagement from "@/components/layout/AccountManagement";
 
 export default function Header(){
